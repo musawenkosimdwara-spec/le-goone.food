@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Le Goone | Fine Dining Restaurant</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            primary: '#B91C1C', // deep red
+                            secondary: '#d4af37', // golden accent 
+                            tertiary: '#410000', // crimson accent
+                            white: '#FFFFFF',
+                            light: '#FEF3C7'
+                        }
+                    },
+                    fontFamily: {
+                    heading: ['Inter', 'Arial', 'sans-serif'],
+                    body: ['Inter', 'Arial', 'sans-serif']
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in': 'fadeIn 0.5s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(10px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Import Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap');
+        
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #B91C1C;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #410000;
+        }
+        
+        /* Custom styles */
+        .animation-delay-100 {
+            animation-delay: 100ms;
+        }
+        .animation-delay-300 {
+            animation-delay: 300ms;
+        }
+    </style>
+</head>
+<body class="font-body bg-gradient-to-br from-brand-light to-white text-gray-800">
+    <!-- ===== Navigation Bar ===== -->
+    <nav class="fixed w-full z-50 backdrop-blur-md bg-brand-tertiary/60 text-brand-secondary shadow-sm">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+
+            
+            <!-- Desktop Navigation -->
+              <div class="container mx-auto flex justify-between items-center p-4">
+    <nav class="flex space-x-6 hidden md:flex">
+      <a href="index.html" class="hover:text-brand-white">Home</a>
+      <a href="menu.html" class="hover:text-brand-white">Menu</a>
+    </nav>
+    <div class="flex items-center">
+      <img src="pics/logo.png" alt="White and red stylized flower emblem with a yellow background, representing the Le Goone restaurant brand" class="mx-2 h-12 flex-shrink-0" />
+      <h1 class="text-3xl font-heading font-bold">Le Goone</h1>
+    </div>
+    <nav class="flex space-x-6 hidden md:flex">
+      <a href="booking.html" class="hover:text-brand-white">Book Table</a>
+      <a href="about.html" class="hover:text-brand-white">About Us</a>
+    </nav>
+  </div>
+            
+       
+            
+            <!-- Mobile menu button -->
+            <button class="md:hidden text-brand-secondary focus:outline-none">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== Hero Section ===== -->
+    <section class="min-h-screen flex items-center pt-16 pb-24 px-6 relative">
+        <img src="pics/hero image2.png" alt="Le Goone restaurant interior with warm lighting and elegant decor" class="absolute inset-0 w-full h-full object-cover z-0" />
+        <div class="absolute inset-0 bg-black opacity-50 z-10"></div>
+        
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-20">
+            <!-- Hero content -->
+            <div class="space-y-8 animate-fade-in text-brand-white">
+                <h1 class="text-5xl md:text-6xl font-heading font-bold leading-tight">
+                    Savor <span class="text-brand-secondary">Every Bite</span>
+                </h1>
+                <p class="text-xl max-w-lg">
+                    Authentic flavors, unforgettable dining experience. Crafted with passion and fresh local ingredients.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 pt-4">
+                    <a href="booking.html" class="px-8 py-4 bg-brand-secondary text-brand-primary rounded-xl font-medium hover:bg-brand-white hover:shadow-lg transition-all transform hover:-translate-y-1 text-center">
+                        Book a Table
+                    </a>
+                    <a href="menu.html" class="px-8 py-4 border-2 border-brand-secondary bg-transparent text-brand-secondary rounded-xl font-medium hover:bg-brand-secondary/10 transition-colors text-center">
+                        View Menu
+                    </a>
+                </div>
+                
+                <!-- Trust badges -->
+                <div class="pt-8">
+                    <p class="text-brand-light mb-4">Featured in:</p>
+                    <div class="flex flex-wrap gap-6 items-center">
+                        <div class="text-xl font-heading italic">Food & Wine</div>
+                        <div class="text-xl font-heading italic">Michelin Guide</div>
+                        <div class="text-xl font-heading italic">Culinary Arts</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hero visual -->
+            <div class="relative hidden lg:block">
+             
+                
+                <!-- Main dish showcase -->
+                <div class="relative z-10 bg-white p-6 rounded-2xl shadow-2xl overflow-hidden">
+                    <div class="h-60 bg-gradient-to-br from-brand-primary to-brand-tertiary rounded-xl mb-4">
+                        <img src="https://images.unsplash.com/photo-1600891964599-f61ba0e24092" alt="Dish" class="w-full h-full object-cover rounded-xl">
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h3 class="font-heading font-bold">Today's Special</h3>
+                            <p class="text-sm text-gray-500">Fresh ingredients, exquisite taste</p>
+                        </div>
+                        <div class="text-brand-primary font-bold text-xl">R140</div>
+                    </div>
+                    <div class="absolute bottom-0 left-0 right-0 h-2 bg-gradient-to-r from-brand-primary to-brand-secondary"></div>
+                </div>
+                
+                <!-- Floating review -->
+               
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Specialties Section ===== -->
+    <section id="specialties" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <!-- Section header -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="inline-block px-3 py-1 text-sm font-medium bg-brand-primary/10 text-brand-primary rounded-full mb-4">
+                    Our Specialties
+                </span>
+                <h2 class="text-4xl font-heading font-bold mb-4">Culinary Excellence</h2>
+                <p class="text-xl text-gray-600">
+                    Discover our carefully crafted dishes made with the finest ingredients and traditional techniques.
+                </p>
+            </div>
+            
+            <!-- Specialties grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Specialty 1 -->
+                <div class="group relative bg-gradient-to-br from-white to-brand-light/30 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-brand-primary/30 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-6 group-hover:bg-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-heading font-semibold mb-3">Signature Dishes</h3>
+                        <p class="text-gray-600">
+                            Expertly prepared meals that represent the heart of our culinary philosophy and tradition.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Specialty 2 -->
+                <div class="group relative bg-gradient-to-br from-white to-brand-light/30 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-brand-primary/30 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-6 group-hover:bg-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-heading font-semibold mb-3">Cozy Ambience</h3>
+                        <p class="text-gray-600">
+                            Relax and enjoy your meal in our warm, inviting atmosphere designed for memorable experiences.
+                        </p>
+                    </div>
+                </div>
+                
+                <!-- Specialty 3 -->
+                <div class="group relative bg-gradient-to-br from-white to-brand-light/30 p-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 border border-gray-100 hover:border-brand-primary/30 overflow-hidden">
+                    <div class="absolute inset-0 bg-gradient-to-br from-brand-primary/10 to-brand-secondary/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div class="relative z-10">
+                        <div class="w-14 h-14 rounded-xl bg-brand-primary/10 text-brand-primary flex items-center justify-center mb-6 group-hover:bg-white transition-colors">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-xl font-heading font-semibold mb-3">Refreshing Drinks</h3>
+                        <p class="text-gray-600">
+                            A curated collection of beverages, wines, and cocktails to perfectly complement your meal.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Menu Preview Section ===== -->
+    <section id="menu-preview" class="py-20 px-6 bg-gradient-to-br from-brand-primary to-brand-tertiary text-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-block px-3 py-1 text-sm font-medium bg-white/20 text-brand-light rounded-full mb-4">
+                    Menu Highlights
+                </span>
+                <h2 class="text-4xl font-heading font-bold mb-4">Signature Creations</h2>
+                <p class="text-xl text-brand-light max-w-3xl mx-auto">
+                    A taste of our most beloved dishes, crafted with passion and the finest ingredients.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Dish showcase -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden">
+                    <div class="h-64 bg-gradient-to-r from-brand-primary to-brand-secondary">
+                       <img src="https://i.ytimg.com/vi/OlcMgfSW0mc/maxresdefault.jpg" alt="Beef Bourguignon served in a rustic bowl, garnished with fresh herbs, set on a wooden table in warm natural light" class="w-full h-full object-cover rounded-xl" />
+                    </div>
+                    <div class="p-6 text-gray-800">
+                        <h3 class="text-2xl font-heading font-bold mb-2">Beef Bourguignon</h3>
+                        <p class="mb-4">Traditional French dish with tender beef slow-cooked in red wine with mushrooms and onions.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-xl font-bold text-brand-primary">R230</span>
+                            <button class="px-4 py-2 bg-brand-primary text-white rounded-lg hover:bg-brand-tertiary transition-colors">
+                                Add to Order
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Menu items list -->
+                <div class="space-y-8">
+                    <div class="bg-white/10 p-6 rounded-xl border border-white/20 backdrop-blur-sm">
+                        <h3 class="text-xl font-heading font-semibold mb-4">Appetizers</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Escargots de Bourgogne</h4>
+                                    <p class="text-sm text-brand-light">Snails in garlic herb butter</p>
+                                </div>
+                                <span class="text-brand-secondary font-bold">R220</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">French Onion Soup</h4>
+                                    <p class="text-sm text-brand-light">With gruyère crouton</p>
+                                </div>
+                                <span class="text-brand-secondary font-bold">R120</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white/10 p-6 rounded-xl border border-white/20 backdrop-blur-sm">
+                        <h3 class="text-xl font-heading font-semibold mb-4">Desserts</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Crème Brûlée</h4>
+                                    <p class="text-sm text-brand-light">Vanilla bean custard with caramelized sugar</p>
+                                </div>
+                                <span class="text-brand-secondary font-bold">R88.99</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <div>
+                                    <h4 class="font-semibold">Chocolate Soufflé</h4>
+                                    <p class="text-sm text-brand-light">With vanilla ice cream</p>
+                                </div>
+                                <span class="text-brand-secondary font-bold">R77.67</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="menu.html" class="inline-block px-8 py-4 bg-brand-secondary text-brand-primary rounded-xl font-heading font-bold hover:bg-white hover:shadow-lg transition-all">
+                    View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Testimonials Section ===== -->
+    <section id="testimonials" class="py-20 px-6 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <span class="inline-block px-3 py-1 text-sm font-medium bg-brand-primary/10 text-brand-primary rounded-full mb-4">
+                    Testimonials
+                </span>
+                <h2 class="text-4xl font-heading font-bold mb-4">What Our Guests Say</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Don't just take our word for it. Here's what our valued guests have to say about their experience.
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-gradient-to-br from-white to-brand-light/30 p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center mr-4">
+                            <span class="text-brand-primary font-heading font-bold">SL</span>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold">Sarah L.</h4>
+                            <p class="text-sm text-gray-500">Food Critic</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">
+                        "The food is simply amazing. Best dining experience in town! The Beef Bourguignon was perfection on a plate."
+                    </p>
+                </div>
+                
+                <!-- Testimonial 2 -->
+                <div class="bg-gradient-to-br from-white to-brand-light/30 p-8 rounded-2xl shadow-sm border border-gray-100 transform md:-translate-y-4">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center mr-4">
+                            <span class="text-brand-primary font-heading font-bold">JK</span>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold">James K.</h4>
+                            <p class="text-sm text-gray-500">Regular Guest</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">
+                        "Friendly staff, great service, and a cozy atmosphere. The wine selection perfectly complements the menu."
+                    </p>
+                </div>
+                
+                <!-- Testimonial 3 -->
+                <div class="bg-gradient-to-br from-white to-brand-light/30 p-8 rounded-2xl shadow-sm border border-gray-100">
+                    <div class="flex items-center mb-6">
+                        <div class="w-12 h-12 rounded-full bg-brand-primary/10 flex items-center justify-center mr-4">
+                            <span class="text-brand-primary font-heading font-bold">MG</span>
+                        </div>
+                        <div>
+                            <h4 class="font-heading font-semibold">Maria G.</h4>
+                            <p class="text-sm text-gray-500">First-time Visitor</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-700 mb-6">
+                        "Every bite was delightful, can't wait to come back! The Crème Brûlée was the perfect ending to a perfect meal."
+                    </p>
+                   
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CTA Section ===== -->
+    <section class="py-20 px-6 bg-gradient-to-br from-brand-primary to-brand-tertiary text-white">
+        <div class="max-w-4xl mx-auto text-center relative">
+        
+            
+            <h2 class="text-4xl font-heading font-bold mb-6">Ready for an unforgettable dining experience?</h2>
+            <p class="text-xl mb-10 max-w-2xl mx-auto">
+                Join our guests who have made Le Goone their preferred destination for exceptional cuisine and atmosphere.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="booking.html" class="px-8 py-4 bg-brand-secondary text-brand-primary rounded-xl font-heading font-bold hover:bg-white transition-colors">
+                    Reserve Your Table
+                </a>
+                <a href="menu.html" class="px-8 py-4 border-2 border-white/30 bg-transparent rounded-xl font-heading font-bold hover:bg-white/10 transition-colors">
+                    Explore Our Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== -->
+    <footer class="bg-brand-tertiary text-brand-light py-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12">
+                <!-- Logo and description -->
+                <div class="md:col-span-2">
+                    <div class="flex items-center space-x-2 mb-6">
+                        <img src="pics/logo.png" alt="Le Goone Restaurant Logo" class="h-10 w-10 flex-shrink-0" />
+                        <span class="text-2xl font-heading font-bold text-white">Le Goone</span>
+                    </div>
+                    <p class="mb-6">
+                        Fine dining restaurant offering authentic flavors and unforgettable experiences. Crafted with passion and the finest ingredients.
+                    </p>
+                <!-- Social Icons -->
+                    <div class="flex space-x-4">
+                    <a href="#" class="text-[#FEF3C7] hover:text-yellow-400 transition-colors">
+                        <ion-icon name="logo-pinterest" class="w-6 h-6"></ion-icon>
+                    </a>
+                    <a href="#" class="text-[#FEF3C7] hover:text-yellow-400 transition-colors">
+                        <ion-icon name="logo-instagram" class="w-6 h-6"></ion-icon>
+                    </a>
+                    <a href="#" class="text-[#FEF3C7] hover:text-yellow-400 transition-colors">
+                        <ion-icon name="logo-linkedin" class="w-6 h-6"></ion-icon>
+                    </a>
+                    </div>
+                                    </div>
+                
+                <!-- Links column 1 -->
+                <div>
+                    <h3 class="text-white font-heading font-semibold mb-6">Navigation</h3>
+                    <ul class="space-y-3">
+                        <li><a href="index.html" class="hover:text-brand-secondary transition-colors">Home</a></li>
+                        <li><a href="menu.html" class="hover:text-brand-secondary transition-colors">Menu</a></li>
+                        <li><a href="booking.html" class="hover:text-brand-secondary transition-colors">Book Table</a></li>
+                        <li><a href="about.html" class="hover:text-brand-secondary transition-colors">About Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact Info -->
+                <div>
+                    <h3 class="text-white font-heading font-semibold mb-6">Contact Us</h3>
+                    <ul class="space-y-3">
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-2 mt-1 text-brand-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" />
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                            </svg>
+                            <span>123 Gourmet Street, Foodville</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-2 mt-1 text-brand-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                            </svg>
+                            <span>(555) 123-4567</span>
+                        </li>
+                        <li class="flex items-start">
+                            <svg class="w-5 h-5 mr-2 mt-1 text-brand-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"/>
+                            </svg>
+                            <span>info@legone.com</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-brand-primary mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>2025 Le Goone Restaurant. All rights reserved.</p>
+                <p>Musawenkosi Mdwara's Enhnace Media. All rights reserved.</p>
+                <div class="flex space-x-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-brand-secondary transition-colors">Privacy Policy</a>
+                    <a href="#" class="hover:text-brand-secondary transition-colors">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+<!-- Load Ionicons -->
+<script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+<script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</html>
